@@ -2,7 +2,7 @@
 ![](https://github.com/tgaillar/OpenSSL-Updater/blob/master/icon_splash.png)
 
 ## Summary
-[OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) brings the latest 0.9.8 version of [OpenSSL](https://openssl.org/) to your webOS smartphone/tablet, directly patching the system binaries (not to be confused with [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) that gets installed in /opt).
+[OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) brings the latest [OpenSSL](https://openssl.org/) 0.9.8 release to your webOS smartphone/tablet, directly patching the system binaries (not to be confused with [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) that gets installed in /opt).
 
 ##Alpha Test
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) is currently in **alpha test**.
