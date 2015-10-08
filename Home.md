@@ -16,7 +16,7 @@ Any other information/request you would like to share/ask, please report in the 
 ## Installation / Removal
 Just install [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) from [Preware](http://www.webos-internals.org/wiki/Application:Preware).
 
-Simply uninstall this application to return your device to its original, unpatched state.
+Simply uninstall the application to return your device to its original, unpatched state (either directly from the device, through [Preware](http://www.webos-internals.org/wiki/Application:Preware) or via the "```palm-install -r org.webosinternals.openssl-updater```" command).
 
 **A system reboot is required after installation/removal, as running programs will see their OpenSSL dynamic libraries change (and most certainly crash). This is automagically performed by the end of the installation/removal process.**
 
