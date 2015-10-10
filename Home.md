@@ -20,3 +20,42 @@ Simply uninstall the application to return your device to its original, unpatche
 
 **A system reboot is required after installation/removal, as running programs will see their OpenSSL dynamic libraries change (and most certainly crash). This is automagically performed by the end of the installation/removal process.**
 
+## Context
+
+Lately, more and more webOS users have been experiencing the "_google error: requested encryption not supported by server_" yellow triangle in the mail application (see [webOS Nation thread](http://forums.webosnation.com/hp-touchpad/329860-google-error-requested-encryption-not-supported-server.html)).
+
+Google is now in the process of "[Gradually sunsetting SHA-1](https://googleonlinesecurity.blogspot.fr/2014/09/gradually-sunsetting-sha-1.html)".
+
+As it was properly hinted in a webOS Nation forum thread (user *Preemptive* in "[SHA256, Root Certificates, OpenSSL: Future Security](http://forums.webosnation.com/webos-tips-info-resources/329502-sha256-root-certificates-openssl-future-security.html#post3435401)"):
+> It is not clear if the legacy version of OpenSSL (0.9.8j / k) will automatically process SHA256. It is apparently capable, but needs to be activated. It's not clear if webOS does this.
+> Update (14th August 2015): NIN_ru has done some research that indicates there was a bug in OSSL. It was patched in a later, incompatible version. The conclusion seems to be that webOS is capable of matching SHA256 certificates, but not installing them automatically.
+> 
+> [https://marc.info/?l=openssl-users&m=135355590501495](https://marc.info/?l=openssl-users&m=135355590501495)
+
+And indeed:
+> List:       openssl-users
+> Subject:    Re: Does OpenSSL 0.9.7 support SHA256 Digest Algorithm
+> From:       Gayathri Manoj <gayathri.annur () gmail ! com>
+> Date:       2012-11-22 3:54:45
+> Message-ID: CAKqy4TN25Zw0D-tTq4xsGw_Ed=6um=ndmwTurR5JuFVsh2f-Xg () mail ! gmail ! com
+> [Download message RAW]
+> 
+> Hi Aaron,
+
+> If your openssl version supports sha256 and its version is less than
+> 0.9.8l, then you  should add OpenSSL_add_all_algorithms() in your code  to
+> enable the same. Otherwise it  will throw errors while doing any
+> digest operation with sha256.
+> 
+> By default sha256 is enabled  on Openssl-0.9.8l version onwards.
+> 
+> 
+> Thanks,
+> Gayathri
+
+
+Palm/HP webOS devices were delivered with what is now pretty much obsolete versions of OpenSSL 0.9.8:
+* webOS 2.x/3.x: [OpenSSL 0.9.8k 25 Mar 2009](http://openssl.org/news/changelog.html#x31)
+* webOS 1.4.x: [OpenSSL 0.9.8j 07 Jan 2009](http://openssl.org/news/changelog.html#x32)
+
+**The short story is legacy webOS devices cannot natively process SHA-256 certificates, forcing users to trust server-presented certificates in their devices on a regular basis to keep their mail application working... No one can survive that, not for long!!**
