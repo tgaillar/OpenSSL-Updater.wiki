@@ -2,7 +2,7 @@
 ![](https://github.com/tgaillar/OpenSSL-Updater/blob/master/icon_splash.png)
 
 ## Summary
-[OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) brings the latest [OpenSSL](https://openssl.org/) 0.9.8 release to your webOS smartphone/tablet, directly patching the system binaries (not to be confused with [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) that gets installed in /opt).
+[OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) brings the latest [OpenSSL](https://openssl.org/) 0.9.8 release to your webOS smartphone/tablet, directly patching the system binaries (not to be confused with the [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) that gets installed in /opt).
 
 ##Alpha Test
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) is currently in **alpha test**.
@@ -53,9 +53,27 @@ And indeed:
 > Thanks,
 > Gayathri
 
-
-Palm/HP webOS devices were delivered with what is now pretty much obsolete versions of OpenSSL 0.9.8:
+Palm/HP webOS devices were delivered with what is now pretty much [obsolete versions of OpenSSL 0.9.8](http://openssl.org/source/old/0.9.x/):
 * webOS 2.x/3.x: [OpenSSL 0.9.8k 25 Mar 2009](http://openssl.org/news/changelog.html#x31)
 * webOS 1.4.x: [OpenSSL 0.9.8j 07 Jan 2009](http://openssl.org/news/changelog.html#x32)
 
 **The short story is legacy webOS devices cannot natively process SHA-256 certificates, forcing users to trust server-presented certificates in their devices on a regular basis to keep their mail application working... No one can survive that, not for long!!**
+
+## Solution
+
+Basically, recompile the latest OpenSSL 0.9.8 release (armv7, armv6 & i686) and replace the original binaries with the new ones (then reboot!). There were 3 identified files:
+* ```/usr/bin/openssl```
+* ```/usr/lib/libcrypto.so.0.9.8```
+* ```/usr/lib/libssl.so.0.9.8```
+
+The [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) application packages those 3 files and installs them as part of the embedded installation script (and removes them as part of the embedded removal script)
+
+As tested, bringing the latest OpenSSL 0.9.8 release to webOS 2.x/3.x devices immediately restored full GMAIL functionality (without the need for trusting the server-presented certificates which had first been removed).
+
+However, functionality for Microsoft Echange/EAS accounts (Exchange ActiveSync -- Microsoft Exchange logo)  was lost during this process, forcing a deeper analysis of Palm/HP-delivered files to understand the issue.
+
+## Palm/HP unpublished OpenSSL patches
+
+Long story short (to be elaborated), Palm/HP applied several patches to OpenSSL 0.9.8 but never published them on their [HP webos open source compliance / Open Source Packages](http://wayback.archive.org/web/20150208070200/http://www.openwebosproject.org/opensource/packages.html). So far, those patches covered the following areas (incomplete list until fully analyzed):
+* Microsoft Echange / Exchange ActiveSync
+* [EAP-FAST](https://en.wikipedia.org/wiki/Extensible_Authentication_Protocol#EAP-FAST) (Flexible Authentication via Secure Tunneling), possibly needed for the Cisco AnyConnect in the VPN application
