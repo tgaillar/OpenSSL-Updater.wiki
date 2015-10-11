@@ -110,6 +110,6 @@ Non-applied patch(es):
 ## Testing
 
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) was successfully tested on the following devices:
-* webOS 2.2.4 Emulator Image (Pre2 and Pre3) (started its life fresh from the SDK-2222.vmdk.zip emulator-images)
-* webOS 2.2.4 Palm Pre2 (started its life quite some time ago after a visit to the webOS Doctor / webosdoctorp224pre2wr.jar), a day-to-day phone up to now
-* webOS 3.0.5 WiFi Touchpad (most probably started its life 3.0.2, then went OTA 3.0.4 and 3.0.5), a day-to-day tablet up to now
+* **webOS 2.2.4 Emulator Image (Pre2 and Pre3)** (started its life fresh from the SDK-2222.vmdk.zip emulator-images)
+* **webOS 2.2.4 Palm Pre2** (started its life quite some time ago after a visit to the webOS Doctor / webosdoctorp224pre2wr.jar), a day-to-day phone up to now
+* **webOS 3.0.5 WiFi Touchpad** (most probably started its life 3.0.2, then went OTA 3.0.4 and 3.0.5), a day-to-day tablet up to now
