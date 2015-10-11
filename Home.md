@@ -103,4 +103,4 @@ The following patch(es) were applied:
 * In-Context (!) certificate digest capability [for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-palm.patch) and [for OpenSSL 0.9.8zg](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8zg-palm.patch)
 
 The following patch(es) are available but not applied:
-* [EAP-FAST for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-tlsExtension.patch)
+* EAP-FAST [for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-tlsExtension.patch)
