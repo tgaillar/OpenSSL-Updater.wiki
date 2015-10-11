@@ -8,7 +8,7 @@
 * [Context](#context)
 * [Solution](#solution)
 * [Palm/HP Unpublished OpenSSL Patches](#palmhp-unpublished-openssl-patches)
-* [Reverse-Engineered OpenSSL Patches](#reverse-engineered-openssl-patches)
+* [OpenSSL Patches](#openssl-patches)
 
 
 ## Summary
@@ -97,10 +97,10 @@ So far, those patches seem to cover the following areas (incomplete list until f
 * ... (*to be continued*)
 
 
-## Reverse-Engineered OpenSSL Patches
+## OpenSSL Patches
 
-The following patch(es) were applied:
+Applied reverse-engineered patch(es):
 * In-Context (!) certificate digest capability [for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-palm.patch) and [for OpenSSL 0.9.8zg](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8zg-palm.patch)
 
-The following patch(es) are available but not applied:
+Non-applied patch(es):
 * EAP-FAST [for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-tlsExtension.patch)
