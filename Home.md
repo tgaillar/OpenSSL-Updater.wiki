@@ -74,6 +74,8 @@ However, functionality for Microsoft Echange/EAS accounts (Exchange ActiveSync -
 
 ## Palm/HP unpublished OpenSSL patches
 
-Long story short (to be elaborated), Palm/HP applied several patches to OpenSSL 0.9.8 but never published them on their [HP webos open source compliance / Open Source Packages](http://wayback.archive.org/web/20150208070200/http://www.openwebosproject.org/opensource/packages.html). So far, those patches covered the following areas (incomplete list until fully analyzed):
-* Microsoft Echange / Exchange ActiveSync
+Long story short (to be elaborated), Palm/HP applied several patches to OpenSSL 0.9.8 but never published them on their [HP webos open source compliance / Open Source Packages](http://wayback.archive.org/web/20150208070200/http://www.openwebosproject.org/opensource/packages.html).
+
+So far, those patches covered the following areas (incomplete list until fully analyzed):
+* [Exchange ActiveSync](https://en.wikipedia.org/wiki/Exchange_ActiveSync), needed for the Microsoft Exchange profile in the Accounts application
 * [EAP-FAST](https://en.wikipedia.org/wiki/Extensible_Authentication_Protocol#EAP-FAST) (Flexible Authentication via Secure Tunneling), possibly needed for the Cisco AnyConnect in the VPN application
