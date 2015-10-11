@@ -82,7 +82,7 @@ Basically, recompile the latest OpenSSL 0.9.8 release (armv7, armv6 & i686) and 
 
 The [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) application packages those 3 files and installs them as part of the embedded installation script (and removes them as part of the embedded removal script)
 
-As tested, bringing the latest OpenSSL 0.9.8 release to webOS 2.x/3.x devices immediately restored full GMAIL functionality (without the need for trusting the server-presented certificates which had first been removed).
+**As tested, bringing the latest OpenSSL 0.9.8 release to webOS 2.x/3.x devices immediately restored full GMAIL functionality (without the need for trusting the server-presented certificates which had first been removed).**
 
 However, functionality for Microsoft Echange/EAS accounts (Exchange ActiveSync -- Microsoft Exchange logo)  was lost during this process, forcing a deeper analysis of Palm/HP-delivered files to understand the issue.
 
