@@ -1,8 +1,19 @@
 # Welcome to the OpenSSL-Updater / webOS wiki!
 ![](https://github.com/tgaillar/OpenSSL-Updater/blob/master/icon_splash.png)
 
+## Table of Contents
+* [Summary](#summary)
+* [Alpha Test](#alpha-test)
+* [Installation / Removal](#installation--removal)
+* [Context](#context)
+* [Solution](#solution)
+* [Palm/HP unpublished OpenSSL patches](#palmhp-unpublished-openssl-patches)
+* [Reverse-Engineered Patches](#reverse-engineered-patches)
+
+
 ## Summary
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) brings the latest [OpenSSL](https://openssl.org/) 0.9.8 release to your webOS smartphone/tablet, directly patching the system binaries (not to be confused with the [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) that gets installed in /opt).
+
 
 ##Alpha Test
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) is currently in **alpha test**.
@@ -13,12 +24,14 @@ Alpha testers, please report directly in [GitHub](https://github.com/tgaillar/Op
 
 Any other information/request you would like to share/ask, please report in the dedicated thread at PreCentral (TBD).
 
+
 ## Installation / Removal
 Just install [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) from [Preware](http://www.webos-internals.org/wiki/Application:Preware).
 
 Simply uninstall the application to return your device to its original, unpatched state (either directly from the device, through [Preware](http://www.webos-internals.org/wiki/Application:Preware) or via the "```palm-install -r org.webosinternals.openssl-updater```" command).
 
 **A system reboot is required after installation/removal, as running programs will see their OpenSSL dynamic libraries change (and most certainly crash). This is automagically performed by the end of the installation/removal process.**
+
 
 ## Context
 
@@ -59,6 +72,7 @@ Palm/HP webOS devices were delivered with what is now pretty much [obsolete vers
 
 **The short story is legacy webOS devices cannot natively process SHA-256 certificates, forcing users to trust server-presented certificates in their devices on a regular basis to keep their mail application working... No one can survive that, not for long!!**
 
+
 ## Solution
 
 Basically, recompile the latest OpenSSL 0.9.8 release (armv7, armv6 & i686) and replace the original binaries with the new ones (then reboot!). There were 3 identified files:
@@ -72,10 +86,21 @@ As tested, bringing the latest OpenSSL 0.9.8 release to webOS 2.x/3.x devices im
 
 However, functionality for Microsoft Echange/EAS accounts (Exchange ActiveSync -- Microsoft Exchange logo)  was lost during this process, forcing a deeper analysis of Palm/HP-delivered files to understand the issue.
 
+
 ## Palm/HP unpublished OpenSSL patches
 
-Long story short (to be elaborated), Palm/HP applied several patches to OpenSSL 0.9.8 but never published them on their [HP webos open source compliance / Open Source Packages](http://wayback.archive.org/web/20150208070200/http://www.openwebosproject.org/opensource/packages.html).
+Long story short (*to be elaborated*), Palm/HP applied several patches to OpenSSL 0.9.8 **but never published them on their [HP webos open source compliance / Open Source Packages](http://wayback.archive.org/web/20150208070200/http://www.openwebosproject.org/opensource/packages.html)**.
 
-So far, those patches covered the following areas (incomplete list until fully analyzed):
-* [Exchange ActiveSync](https://en.wikipedia.org/wiki/Exchange_ActiveSync), needed for the Microsoft Exchange profile in the Accounts application
-* [EAP-FAST](https://en.wikipedia.org/wiki/Extensible_Authentication_Protocol#EAP-FAST) (Flexible Authentication via Secure Tunneling), possibly needed for the Cisco AnyConnect in the VPN application
+So far, those patches seem to cover the following areas (incomplete list until fully analyzed):
+* In-Context (!) certificate digest capability, needed for the Microsoft Exchange / [Exchange ActiveSync](https://en.wikipedia.org/wiki/Exchange_ActiveSync) profile in the Accounts application
+* [EAP-FAST](https://en.wikipedia.org/wiki/Extensible_Authentication_Protocol#EAP-FAST) (Flexible Authentication via Secure Tunneling), possibly needed for the Cisco AnyConnect option in the VPN application
+* ... (*to be continued*)
+
+
+## Reverse-Engineered Patches
+
+The following patch(es) were applied:
+* In-Context (!) certificate digest capability [for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-palm.patch) and [for OpenSSL 0.9.8zg](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8zg-palm.patch)
+
+The following patch(es) are available but not applied:
+* [EAP-FAST for OpenSSL 0.9.8k](https://github.com/tgaillar/OpenSSL-Updater/blob/master/src/patch/openssl-0.9.8k-tlsExtension.patch)
