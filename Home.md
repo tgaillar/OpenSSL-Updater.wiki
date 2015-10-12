@@ -19,7 +19,7 @@
 ## Alpha Test
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) is currently in **alpha test**.
 
-At the moment, to get [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater), you have to enable the [alpha feeds](http://ipkg.preware.net/alpha/apps/) in [Preware](http://www.webos-internals.org/wiki/Application:Preware).
+At the moment, to get [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater), you have to enable the **alpha feeds** in [Preware](http://www.webos-internals.org/wiki/Application:Preware). **To do so, please follow [these instructions](http://www.webos-internals.org/wiki/Testing_Feeds#Enabling_the_Alpha_Testing_Feeds)**.
 
 Alpha testers, please report directly in [GitHub](https://github.com/tgaillar/OpenSSL-Updater/issues).
 
