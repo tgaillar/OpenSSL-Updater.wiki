@@ -10,20 +10,32 @@
 * [Palm/HP Unpublished OpenSSL Patches](#palmhp-unpublished-openssl-patches)
 * [OpenSSL Patches](#openssl-patches)
 * [Testing](#testing)
+* [Thanks](#thanks)
 
 
 ## Summary
-[OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) brings the latest [OpenSSL](https://openssl.org/) 0.9.8 release to your webOS smartphone/tablet, directly patching the system binaries (not to be confused with the [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) that gets installed in /opt).
+Lately, more and more webOS users have been experiencing the "error: requested encryption not supported by server" in the mail application, aka "the yellow triangle of death".
 
+Major servers on the web are moving away from SHA-1 to SHA-256 certificates. However, legacy webOS devices cannot natively process SHA-256 certificates, forcing users to trust server-presented certificates in their devices on a regular basis to keep their mail application working... **No-one can survive that, not for long!**
+
+[OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) is a system-wide solution that brings SHA-256 certificates digest capability from the latest OpenSSL 0.9.8 release to your webOS smartphone/tablet (this is not to be confused with the [optware version](https://github.com/webos-internals/build/tree/master/optware/openssl) version that gets installed in ```/opt```).
+
+*Current version is meant/expected to work on webOS 2.x/3.x devices. Testing was not performed on webOS 1.4.x and is not expected to work at all (for now, this may change in the future)*.
 
 ## Alpha Test
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) is currently in **alpha test**.
 
 At the moment, to get [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater), you have to enable the **alpha feeds** in [Preware](http://www.webos-internals.org/wiki/Application:Preware). **To do so, please follow [these instructions](http://www.webos-internals.org/wiki/Testing_Feeds#Enabling_the_Alpha_Testing_Feeds)**.
 
-Alpha testers, please report directly in [GitHub](https://github.com/tgaillar/OpenSSL-Updater/issues).
+Ideally, testing shall be conducted as follows (one step at a time, only a single parameter change per step):
+* without the app installed, remove installed certs until you get the issue (yellow triangle, "error: requested encryption not supported by server", ...)
+* install the app and verify the issue does not happen anymore
+* remove the app, the issue shall be back
 
-Any other information/request you would like to share/ask, please report in the dedicated thread at PreCentral (TBD).
+
+Alpha testers, please report directly in [GitHub](https://github.com/tgaillar/OpenSSL-Updater/issues) (can you also identify in the [webOS Nation thread](http://forums.webosnation.com/webos-internals/330666-openssl-updater-fixing-certificate-issues.html) or PM me, we're not so many left in the field and your feedback is needed so we can safely move out of alpha/beta...)
+
+Any other information/request you would like to share/ask, please report in [the dedicated thread at webOS Nation](http://forums.webosnation.com/webos-internals/330666-openssl-updater-fixing-certificate-issues.html).
 
 
 ## Installation / Removal
@@ -108,8 +120,12 @@ Non-applied patch(es):
 
 
 ## Testing
-
 [OpenSSL-Updater / webOS](https://github.com/tgaillar/OpenSSL-Updater) was successfully tested on the following devices:
 * **webOS 2.2.4 Emulator Image (Pre2 and Pre3)** (started its life fresh from the SDK-2222.vmdk.zip emulator-images)
 * **webOS 2.2.4 Palm Pre2** (started its life quite some time ago after a visit to the webOS Doctor / webosdoctorp224pre2wr.jar), a day-to-day phone up to now
 * **webOS 3.0.5 WiFi Touchpad** (most probably started its life 3.0.2, then went OTA 3.0.4 and 3.0.5), a day-to-day tablet up to now
+
+
+## Thanks
+
+Many thanks to [Rod Whitby](https://github.com/rwhitby) & [the webOS Internals team](https://github.com/webos-internals) for [building the tools and the distribution infrastructure](https://github.com/webos-internals/build), this would not have been possible without their great work. Special thanks to Rod for his quick and effective support in [accepting the app in the build system and reviving the WOI feeds](https://github.com/webos-internals/build/pull/40). 
