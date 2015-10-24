@@ -50,7 +50,7 @@ Simply uninstall the application to return your device to its original, unpatche
 
 Lately, more and more webOS users have been experiencing the "_google error: requested encryption not supported by server_" yellow triangle in the mail application (see [webOS Nation thread](http://forums.webosnation.com/hp-touchpad/329860-google-error-requested-encryption-not-supported-server.html)).
 
-Google is now in the process of "[Gradually sunsetting SHA-1](https://googleonlinesecurity.blogspot.fr/2014/09/gradually-sunsetting-sha-1.html)".
+Google is now in the process of "[Gradually sunsetting SHA-1](https://googleonlinesecurity.blogspot.fr/2014/09/gradually-sunsetting-sha-1.html)" (see also "[Why Google is Hurrying the Web to Kill SHA-1](https://konklone.com/post/why-google-is-hurrying-the-web-to-kill-sha-1)").
 
 As it was properly hinted in a webOS Nation forum thread (user *Preemptive* in "[SHA256, Root Certificates, OpenSSL: Future Security](http://forums.webosnation.com/webos-tips-info-resources/329502-sha256-root-certificates-openssl-future-security.html#post3435401)"):
 > It is not clear if the legacy version of OpenSSL (0.9.8j / k) will automatically process SHA256. It is apparently capable, but needs to be activated. It's not clear if webOS does this.
